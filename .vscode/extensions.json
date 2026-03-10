@@ -1,0 +1,14 @@
+{
+  // Recommended VS Code extensions for this project.
+  // VS Code will prompt you to install these when you open the workspace.
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "stylelint.vscode-stylelint",
+    "bradlc.vscode-tailwindcss",
+    "vitejs.vscode-vite",
+    "ms-vscode.vscode-typescript-next",
+    "christian-kohler.path-intellisense",
+    "pflannery.vscode-versionlens"
+  ]
+}

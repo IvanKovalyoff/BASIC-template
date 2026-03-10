@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  index.html — meta tags are injected from src/data/meta.ts          ║
+  ║  via vite-plugin-html at build time (see vite.config.ts).           ║
+  ║                                                                      ║
+  ║  You should NOT manually edit the <title>, <meta name="...">,       ║
+  ║  or OG/Twitter tags below — edit src/data/meta.ts instead.          ║
+  ║                                                                      ║
+  ║  What you MAY need to update here:                                   ║
+  ║  1. Google Fonts <link> — if you change fonts in _mixins.scss       ║
+  ║  2. The hidden Netlify <form> — update `name` to match              ║
+  ║     site.contact.form.name in site.ts, and add/remove fields        ║
+  ║     to match the <form> in Contact.tsx                              ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+<html lang="<%- lang %>">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags — values come from src/data/meta.ts -->
+    <title><%- title %></title>
+    <meta name="description" content="<%- description %>" />
+    <meta name="theme-color" content="<%- themeColor %>" />
+    <% if (siteUrl) { %>
+    <link rel="canonical" href="<%- siteUrl %>" />
+    <% } %>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content="<%- title %>" />
+    <meta property="og:description" content="<%- description %>" />
+    <meta property="og:image"       content="<%- ogImage %>" />
+    <% if (siteUrl) { %>
+    <meta property="og:url"         content="<%- siteUrl %>" />
+    <% } %>
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="<%- title %>" />
+    <meta name="twitter:description" content="<%- description %>" />
+    <meta name="twitter:image"       content="<%- ogImage %>" />
+
+    <!--
+      Google Fonts
+      ← REPLACE with your chosen font pair if you update _mixins.scss.
+      Current pair: DM Serif Display (headings) + Inter (body).
+      Tip: always preconnect before the stylesheet link.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!--
+      Netlify Forms static registration.
+      Netlify scans the HTML at deploy time — this hidden form registers
+      the field names so submissions are captured in the Netlify dashboard.
+
+      ⚠  Keep in sync with:
+        • site.contact.form.name   in src/data/site.ts   (the `name` attribute)
+        • The <form> in Contact.tsx                       (the field names)
+    -->
+    <form
+      name="contact-form"
+      netlify
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      action="/thanks.html"
+      hidden
+    >
+      <input type="text"     name="name" />
+      <input type="email"    name="email" />
+      <textarea              name="message"></textarea>
+      <input type="checkbox" name="privacy-consent" />
+    </form>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+/**
+ * ════════════════════════════════════════════════════════════════════
+ *  DESIGN TOKENS — the ONLY place you need to touch for re-branding
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  All colors, shadows, radii, and key spacing values live here.
+ *  Change a value once → it updates everywhere on the site.
+ *
+ *  HOW TO USE
+ *  ──────────────────────────────────────────────────────────────────
+ *  In any .module.scss:   color: var(--accent);
+ *  In any .module.scss:   border-radius: var(--radius-lg);
+ *
+ *  DESIGN TIPS
+ *  ──────────────────────────────────────────────────────────────────
+ *  • Start with your brand's primary color → set as --accent
+ *  • Derive --bg and --bg-2 from a tinted/lightened version of --accent
+ *  • --text should contrast heavily against --bg (WCAG AA minimum: 4.5:1)
+ *  • Adjust --radius-xl / --radius-lg for the overall "softness" feel:
+ *      Sharp/modern: 8–12px   Soft/friendly: 20–32px   Pill: 999px
+ *
+ * ════════════════════════════════════════════════════════════════════
+ */
+
+:root {
+  // ── Backgrounds ────────────────────────────────────────────────────
+  // --bg   : main page background (used on <section> and <body>)
+  // --bg-2 : slightly darker/tinted variant used in section gradients
+  //
+  // Example warm cream:    #fbf7f2 / #f3ede6
+  // Example cool white:    #f8fafc / #f1f5f9
+  // Example deep dark:     #0f172a / #1e293b
+  --bg:   #fbf7f2;           // ← REPLACE
+  --bg-2: #f3ede6;           // ← REPLACE
+
+  // ── Text ────────────────────────────────────────────────────────────
+  // --text  : primary text color — must contrast well with --bg
+  // --muted : secondary/subdued text (descriptions, captions)
+  //
+  // Example dark:   #141316 / rgba(20, 19, 22, 0.72)
+  // Example light:  #f8fafc / rgba(248, 250, 252, 0.72)
+  --text:  #141316;          // ← REPLACE
+  --muted: rgba(20, 19, 22, 0.72); // ← REPLACE (same hue, lower alpha)
+
+  // ── Card surface ────────────────────────────────────────────────────
+  // Background for .card elements (offer cards, form card, etc.)
+  // Typically white on light themes; slightly lighter than --bg on dark themes.
+  --card: #ffffff;           // ← REPLACE
+
+  // ── Brand accent ────────────────────────────────────────────────────
+  // --accent      : primary brand color (buttons, links, highlights)
+  // --accent-weak : low-opacity tint of accent used for backgrounds/badges
+  //
+  // Examples:
+  //   Warm copper:  #b85c38 / rgba(184, 92, 56, 0.14)
+  //   Deep blue:    #2563eb / rgba(37, 99, 235, 0.12)
+  //   Forest green: #16a34a / rgba(22, 163, 74, 0.12)
+  --accent:      #b85c38;                   // ← REPLACE — your primary brand color
+  --accent-weak: rgba(184, 92, 56, 0.14);  // ← REPLACE — accent at ~14% opacity
+
+  // ── Borders ─────────────────────────────────────────────────────────
+  // Subtle border used on cards, the header, and dividers.
+  // Typically the text color at 8–12% opacity.
+  --border: rgba(20, 19, 22, 0.10);        // ← REPLACE if needed
+
+  // ── Shadows ─────────────────────────────────────────────────────────
+  // --shadow-sm : lighter shadow for buttons and small elements
+  // --shadow    : deeper shadow for floating cards and modals
+  --shadow-sm: 0 10px 30px rgba(20, 19, 22, 0.08); // ← REPLACE if needed
+  --shadow:    0 24px 70px rgba(20, 19, 22, 0.10); // ← REPLACE if needed
+
+  // ── Border radii ────────────────────────────────────────────────────
+  // --radius-xl : large cards, hero image, offer cards
+  // --radius-lg : mid-size cards, form card, nav button
+  // --radius-md : small elements, checkboxes, tags
+  //
+  // Increase for a softer, friendlier feel; decrease for a sharper look.
+  --radius-xl: 28px;         // ← REPLACE (try 12px–40px)
+  --radius-lg: 22px;         // ← REPLACE
+  --radius-md: 16px;         // ← REPLACE
+
+  // ── Section spacing ─────────────────────────────────────────────────
+  // Vertical padding applied inside each <section>.
+  // Increase for an airier layout; decrease for a denser feel.
+  // These are overridden by the responsive .container rules in global.scss.
+  --section-y:    84px;      // ← REPLACE if needed
+  --section-y-lg: 112px;     // ← REPLACE if needed
+}
